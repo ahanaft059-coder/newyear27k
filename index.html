@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>হ্যাপি নিউ ইয়ার ২০২৭ — KCASN Science Club</title>
+  <meta name="description" content="Karotoya Collectorate Adarsha Siksha Niketan Science Club-এর মেম্বার ও ফলোয়ারদের জন্য ২০২৭ স্পেশাল স্টোরি উইশ কার্ড।" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', 'sans-serif'],
+            serif: ['"Noto Serif Bengali"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #040811;
+      background-image:
+        radial-gradient(ellipse 80% 48% at 50% 0%, rgba(14, 165, 233, 0.16) 0%, transparent 62%),
+        radial-gradient(ellipse 60% 42% at 86% 62%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+        linear-gradient(180deg, #040811 0%, #081224 52%, #03060d 100%);
+      color: #f1f5f9;
+      font-family: 'Hind Siliguri', sans-serif;
+      overflow-x: hidden;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.032) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    #orbit-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .gate-glass {
+      background: linear-gradient(180deg, rgba(10, 22, 42, 0.84) 0%, rgba(6, 13, 27, 0.9) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow:
+        0 34px 80px -22px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .card-frame {
+      box-shadow:
+        0 36px 84px -18px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(56, 189, 248, 0.26);
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .orbit-spin { animation: slowSpin 26s linear infinite; }
+    .orbit-spin-rev { animation: slowSpin 18s linear infinite reverse; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes revealCard {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .reveal-card { animation: revealCard 0.68s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes gateOut {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(0.97); }
+    }
+    .gate-out { animation: gateOut 0.36s cubic-bezier(0.4, 0, 1, 1) forwards; }
+    @keyframes stampPop {
+      0% { opacity: 0; transform: scale(1.25); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .stamp-pop { animation: stampPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .shake-x { animation: shakeX 0.28s ease-in-out; }
+    .is-hidden { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-spin, .orbit-spin-rev, .fade-up, .reveal-card, .gate-out, .stamp-pop, .shake-x { animation: none; }
+    }
+  </style>
+</head>
+<body class="relative grid-bg min-h-screen">
+  <canvas id="orbit-canvas" aria-hidden="true"></canvas>
+
+  <!-- ========================================== -->
+  <!-- STEP 1: FULL-SCREEN NAME ENTRY GATE        -->
+  <!-- (Wish card & main page stay hidden before) -->
+  <!-- ========================================== -->
+  <section id="entry-gate" class="relative z-20 min-h-screen flex flex-col justify-between px-5 py-6">
+    <header class="w-full max-w-6xl mx-auto flex items-center justify-between gap-6">
+      <span class="font-mono text-sm sm:text-base font-semibold tracking-wide text-cyan-100 whitespace-nowrap shrink-0">KCASN Science Club</span>
+      <button id="gate-music-btn" type="button" class="px-4 py-2 rounded-lg border border-cyan-400/25 bg-[#081224]/80 text-xs font-medium text-cyan-100 hover:bg-cyan-400/15 transition-colors cursor-pointer whitespace-nowrap shrink-0">
+        <span class="music-label">নরম সুর</span>
+      </button>
+    </header>
+
+    <div class="flex-1 flex items-center justify-center py-10">
+      <div class="w-full max-w-lg text-center space-y-8 fade-up">
+        <!-- Orbital SVG Crest -->
+        <div class="relative mx-auto w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+          <svg viewBox="0 0 120 120" class="w-full h-full" aria-hidden="true">
+            <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(56,189,248,0.16)" stroke-width="1.2" />
+            <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="1" stroke-dasharray="4 6" />
+            <g class="orbit-spin" style="transform-origin: 60px 60px;">
+              <ellipse cx="60" cy="60" rx="40" ry="15" fill="none" stroke="rgba(34,211,238,0.85)" stroke-width="1.6" />
+              <circle cx="100" cy="60" r="3" fill="#67e8f9" />
+            </g>
+            <g class="orbit-spin-rev" style="transform-origin: 60px 60px;">
+              <ellipse cx="60" cy="60" rx="40" ry="15" fill="none" stroke="rgba(251,191,36,0.78)" stroke-width="1.5" transform="rotate(60 60 60)" />
+              <circle cx="100" cy="60" r="2.8" fill="#fde047" />
+            </g>
+            <ellipse cx="60" cy="60" rx="40" ry="15" fill="none" stroke="rgba(226,232,240,0.48)" stroke-width="1.2" transform="rotate(-60 60 60)" />
+            <circle cx="60" cy="60" r="5.5" fill="#ffffff" />
+          </svg>
+        </div>
+
+        <div class="space-y-3">
+          <p class="text-xs sm:text-sm font-medium tracking-wide text-cyan-300/90">
+            Karotoya Collectorate Adarsha Siksha Niketan Science Club <span class="mx-2 text-slate-600" aria-hidden="true">·</span> ২০২৭
+          </p>
+          <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-white leading-tight" style="text-wrap: balance;">
+            নতুন বছর ২০২৭-এ স্বাগতম
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 max-w-md mx-auto leading-relaxed">
+            শুরুতে শুধু তোমার নামটা লেখো—তারপরেই খুলে যাবে তোমার নামের স্পেশাল <strong class="font-semibold text-amber-200">স্টোরি উইশ কার্ড</strong>।
+          </p>
+        </div>
+
+        <form id="name-gate-form" class="gate-glass rounded-2xl p-6 sm:p-7 space-y-4 text-left" novalidate>
+          <div class="space-y-2">
+            <label for="gate-name-input" class="block text-sm font-medium text-slate-100">তোমার নাম</label>
+            <input
+              id="gate-name-input"
+              type="text"
+              maxlength="32"
+              autocomplete="name"
+              placeholder="এখানে তোমার নাম লেখো..."
+              class="w-full rounded-xl bg-[#040811]/90 border border-slate-700 px-4 py-3.5 text-base text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-colors"
+            />
+            <p id="gate-error" class="text-xs text-amber-300 min-h-[1rem]"></p>
+          </div>
+          <button
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-xl bg-cyan-400 text-[#040811] font-semibold text-sm sm:text-base hover:bg-cyan-300 transition-colors cursor-pointer"
+          >
+            আমার উইশ কার্ড দেখো →
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <footer class="w-full max-w-6xl mx-auto text-center text-xs text-slate-400">
+      কৌতূহল থেকে আবিষ্কার <span class="mx-2 text-slate-600" aria-hidden="true">·</span>
+      <a href="https://www.instagram.com/kcasnsc/" target="_blank" rel="noopener noreferrer" class="font-mono text-cyan-300 hover:text-cyan-200 transition-colors">@kcasnsc</a>
+    </footer>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- STEP 2: UNLOCKED WISH CARD + MAIN PAGE     -->
+  <!-- ========================================== -->
+  <div id="main-experience" class="is-hidden relative z-10 min-h-screen flex flex-col">
+    <!-- Top Bar Contract: 3 zones -->
+    <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#040811]/88 backdrop-blur-xl">
+      <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-8">
+        <a href="#top" class="font-mono text-sm sm:text-base font-semibold tracking-wide text-cyan-100 whitespace-nowrap shrink-0">KCASN Science Club</a>
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#card-studio" class="hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0">উইশ কার্ড</a>
+          <a href="#pillars" class="hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0">বিজ্ঞান ভাবনা</a>
+          <a href="#resolutions" class="hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0">লক্ষ্য ২০২৭</a>
+          <a href="#connect" class="hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0">ক্যাপশন</a>
+        </nav>
+        <button id="main-music-btn" type="button" class="px-4 py-2 rounded-lg border border-cyan-400/25 bg-slate-900/70 text-xs font-medium text-cyan-100 hover:bg-cyan-400/15 transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span class="music-label">নরম সুর</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Personalized Card Reveal Section -->
+    <section id="top" class="scroll-mt-20 border-b border-slate-800/80 py-10 sm:py-16 px-5">
+      <div id="card-studio" class="scroll-mt-24 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center reveal-card">
+        <!-- Left: Greeting + Save/Share Actions -->
+        <div class="lg:col-span-5 space-y-7">
+          <div class="space-y-4">
+            <p class="text-xs sm:text-sm font-medium tracking-wide text-cyan-300/90">
+              Karotoya Collectorate Adarsha Siksha Niketan Science Club <span class="mx-2 text-slate-600" aria-hidden="true">·</span> ২০২৭
+            </p>
+            <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-white leading-[1.2]" style="text-wrap: balance;">
+              হ্যাপি নিউ ইয়ার ২০২৭,<br />
+              <span id="welcome-name" class="text-amber-300"></span>
+            </h1>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              তোমার নামের স্পেশাল স্টোরি উইশ কার্ডটি তৈরি হয়ে গেছে। সেভ করে ইনস্টাগ্রাম বা ফেসবুক স্টোরিতে দিয়ে <span class="font-mono text-cyan-200">@kcasnsc</span> ট্যাগ করতে ভুলো না!
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-800 bg-[#091224]/90 p-6 space-y-4">
+            <button id="download-btn" type="button" class="w-full py-3.5 px-6 rounded-xl bg-cyan-400 text-[#040811] font-semibold text-sm hover:bg-cyan-300 transition-colors cursor-pointer">
+              স্টোরি কার্ড সেভ করো (PNG · ৯:১৬)
+            </button>
+            <button id="share-btn" type="button" class="w-full py-3.5 px-6 rounded-xl border border-cyan-400/35 bg-cyan-400/10 text-cyan-100 font-medium text-sm hover:bg-cyan-400/20 transition-colors cursor-pointer">
+              স্টোরিতে শেয়ার করো
+            </button>
+            <button id="change-name-btn" type="button" class="w-full py-2.5 px-4 rounded-xl border border-slate-700/80 text-slate-300 text-xs font-medium hover:text-white hover:border-slate-500 transition-colors cursor-pointer">
+              অন্য নামে কার্ড বানাও
+            </button>
+
+            <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <span class="text-slate-400 font-mono tabular-nums">1080 × 1920 px · Story Ready</span>
+              <a href="https://www.instagram.com/kcasnsc/" target="_blank" rel="noopener noreferrer" class="font-medium text-cyan-300 hover:text-cyan-200 transition-colors whitespace-nowrap shrink-0">
+                Instagram @kcasnsc ↗
+              </a>
+            </div>
+            <p id="card-feedback" class="text-xs text-amber-200 min-h-[1rem]"></p>
+          </div>
+        </div>
+
+        <!-- Right: Live 9:16 Premium Story Card -->
+        <div class="lg:col-span-7 flex flex-col items-center gap-3">
+          <div class="w-full max-w-[335px] sm:max-w-[380px] rounded-2xl bg-[#03060e] p-2.5 card-frame">
+            <canvas id="story-canvas" width="1080" height="1920" class="w-full h-auto rounded-xl block"></canvas>
+          </div>
+          <p class="text-xs text-slate-400">তোমার কার্ড রেডি · সেভ করলে একদম হাই-রেজোলিউশন স্টোরি ইমেজ পাবে</p>
+        </div>
+      </div>
+    </section>
+
+    <main class="max-w-6xl w-full mx-auto px-5 py-16 sm:py-20 space-y-24">
+      <!-- 01. Science Pillars -->
+      <section id="pillars" class="scroll-mt-24 space-y-8">
+        <div class="space-y-2 max-w-2xl">
+          <p class="text-xs font-medium tracking-wider text-cyan-300/90">০১. ২০২৭-এর বিজ্ঞান ভাবনা</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">চারটি মূলনীতি যা আমাদের এগিয়ে নেয়</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div id="pillar-list" class="lg:col-span-5 divide-y divide-slate-800 rounded-2xl border border-slate-800 bg-[#091224]/85 px-5 py-2"></div>
+          <div class="lg:col-span-7 rounded-2xl border border-slate-800 bg-[#091224]/90 p-8 sm:p-10 flex flex-col justify-between gap-6">
+            <p id="pillar-code" class="font-mono text-xs text-cyan-300"></p>
+            <div class="space-y-3">
+              <h3 id="pillar-title" class="font-serif text-2xl sm:text-3xl font-semibold text-white"></h3>
+              <p id="pillar-body" class="font-serif text-base sm:text-xl text-slate-200 leading-relaxed"></p>
+            </div>
+            <p class="text-xs text-slate-400 border-t border-slate-800 pt-4">KCASN Science Club · হ্যাপি নিউ ইয়ার ২০২৭</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. 2027 Club Resolutions -->
+      <section id="resolutions" class="scroll-mt-24 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div class="space-y-2 max-w-2xl">
+            <p class="text-xs font-medium tracking-wider text-cyan-300/90">০২. ২০২৭-এর সংকল্প</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">নতুন বছরে আমাদের ৬টি লক্ষ্য</h2>
+            <p class="text-sm sm:text-base text-slate-300">যে লক্ষ্যগুলোর সাথে একমত, ট্যাপ করে সমর্থন জানাও।</p>
+          </div>
+          <p id="res-count" class="font-mono tabular-nums text-xs text-cyan-300">সমর্থন: ০ / ৬</p>
+        </div>
+        <div id="res-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </section>
+
+      <!-- 03. Science Scratch Note -->
+      <section class="rounded-2xl border border-slate-800 bg-[#091224]/90 p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-medium text-amber-300/90">০৩. গোপন নোট · স্ক্র্যাচ কার্ড</p>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-white">২০২৭-এর জন্য একটি বৈজ্ঞানিক বার্তা</h3>
+          </div>
+          <div class="flex gap-2">
+            <button id="scratch-reveal-btn" type="button" class="px-3.5 py-1.5 rounded-lg border border-slate-700 text-xs text-cyan-200 hover:bg-slate-800 cursor-pointer whitespace-nowrap shrink-0">একবারে দেখো</button>
+            <button id="scratch-reset-btn" type="button" class="is-hidden px-3.5 py-1.5 rounded-lg border border-slate-700 text-xs text-cyan-200 hover:bg-slate-800 cursor-pointer whitespace-nowrap shrink-0">আবার ঢেকে দাও</button>
+          </div>
+        </div>
+
+        <div id="scratch-wrap" class="relative rounded-xl overflow-hidden border border-cyan-500/30 bg-[#050a14] min-h-[185px] flex items-center justify-center p-6 text-center select-none">
+          <div class="space-y-2 max-w-xl">
+            <p class="font-mono text-xs text-cyan-300">Hypothesis · 2027</p>
+            <p class="font-serif text-lg sm:text-2xl font-semibold text-white leading-relaxed">
+              “প্রতিটি ব্যর্থ পরীক্ষাই একেকটি মূল্যবান ডেটা পয়েন্ট—থেমে না গেলে সাফল্য শুধু সময়ের ব্যাপার।”
+            </p>
+            <p class="text-xs text-slate-400 pt-1">KCASN Science Club · নতুন বছরের শুভেচ্ছা</p>
+          </div>
+          <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full touch-none cursor-grab transition-opacity duration-700"></canvas>
+        </div>
+      </section>
+
+      <!-- 04. Story Caption Copy -->
+      <section id="connect" class="scroll-mt-24 rounded-2xl border border-slate-800 bg-[#091224]/90 p-6 sm:p-8 text-center space-y-5">
+        <div class="space-y-1.5">
+          <p class="text-xs text-cyan-300">স্টোরি ক্যাপশন ও ফলো</p>
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-white">স্টোরি দেওয়ার সময় @kcasnsc ট্যাগ করতে ভুলো না</h3>
+          <p class="text-xs text-slate-400">যেকোনো লাইনে ট্যাপ করলেই কপি হয়ে যাবে—তারপর কার্ডের সাথে শেয়ার করো।</p>
+        </div>
+        <div id="caption-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        <div class="pt-2">
+          <a href="https://www.instagram.com/kcasnsc/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-cyan-400 text-[#040811] font-semibold text-sm hover:bg-cyan-300 transition-colors whitespace-nowrap shrink-0">
+            Instagram-এ ফলো করো (@kcasnsc) ↗
+          </a>
+        </div>
+        <p id="copy-msg" class="text-xs text-cyan-300 min-h-[1rem]"></p>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-800/80 py-14 px-5 text-center space-y-2.5">
+      <p class="font-serif text-xl sm:text-2xl text-cyan-100">“বিজ্ঞান মানে শুধু বই নয়—প্রশ্ন করা, জানা এবং এগিয়ে যাওয়া।”</p>
+      <p class="text-xs text-slate-400">
+        Karotoya Collectorate Adarsha Siksha Niketan Science Club <span class="mx-2 text-slate-600" aria-hidden="true">·</span>
+        <a href="https://www.instagram.com/kcasnsc/" target="_blank" rel="noopener noreferrer" class="font-mono text-cyan-300 hover:text-cyan-200 transition-colors">@kcasnsc</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+      const getStore = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } };
+      const setStore = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+      let currentName = '';
+      let scratchInitialized = false;
+
+      // Ambient Web Audio
+      let audioCtx = null, timer = null, step = 0, playing = false;
+      const melody = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 369.99, 440.0, 587.33, 440.0, 369.99];
+      function playNote(f, d = 1.9, v = 0.024) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(v, t + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + d + 0.05);
+      }
+      function chime() { [261.63, 329.63, 392.0, 523.25, 659.25].forEach((n, i) => setTimeout(() => playNote(n, 1.5, 0.028), i * 85)); }
+      function softPing() { playNote(523.25, 0.55, 0.02); }
+      function toggleMusic() {
+        playing = !playing;
+        document.querySelectorAll('.music-label').forEach(el => { el.textContent = playing ? 'সুর চলছে' : 'নরম সুর'; });
+        if (playing) {
+          const loop = () => { if (!playing) return; playNote(melody[step++ % melody.length], 2.0, 0.022); timer = setTimeout(loop, 880); };
+          loop();
+        } else if (timer) clearTimeout(timer);
+      }
+      document.getElementById('gate-music-btn').addEventListener('click', toggleMusic);
+      document.getElementById('main-music-btn').addEventListener('click', toggleMusic);
+
+      // Constellation Background Canvas + Celebratory Starbursts
+      const bgCanvas = document.getElementById('orbit-canvas'), bctx = bgCanvas.getContext('2d');
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let W = 0, H = 0, nodes = [], bursts = [];
+      function resizeBg() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth; H = window.innerHeight;
+        bgCanvas.width = W * dpr; bgCanvas.height = H * dpr;
+        bgCanvas.style.width = W + 'px'; bgCanvas.style.height = H + 'px';
+        bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        nodes = Array.from({ length: 44 }, () => ({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22,
+          r: Math.random() * 1.45 + 0.5
+        }));
+      }
+      function spawnBursts(count) {
+        if (prefersReduced) return;
+        const cols = ['#22d3ee', '#fde047', '#38bdf8', '#fbbf24', '#f8fafc'];
+        for (let b = 0; b < count; b++) {
+          const cx = W * (0.2 + Math.random() * 0.6);
+          const cy = H * (0.16 + Math.random() * 0.42);
+          const col = cols[b % cols.length];
+          for (let i = 0; i < 30; i++) {
+            const ang = (Math.PI * 2 * i) / 30 + (Math.random() - 0.5) * 0.14;
+            const spd = 1.4 + Math.random() * 3.4;
+            bursts.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, a: 1, col, sz: 1.5 + Math.random() * 2.1 });
+          }
+        }
+      }
+      function drawBgFrame() {
+        bctx.clearRect(0, 0, W, H);
+        nodes.forEach((n, i) => {
+          if (!prefersReduced) {
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < 0 || n.x > W) n.vx *= -1;
+            if (n.y < 0 || n.y > H) n.vy *= -1;
+          }
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j], d = Math.hypot(n.x - m.x, n.y - m.y);
+            if (d < 130) {
+              bctx.strokeStyle = `rgba(56,189,248,${(1 - d / 130) * 0.1})`;
+              bctx.lineWidth = 0.8;
+              bctx.beginPath(); bctx.moveTo(n.x, n.y); bctx.lineTo(m.x, m.y); bctx.stroke();
+            }
+          }
+          bctx.fillStyle = 'rgba(186,230,253,0.48)';
+          bctx.beginPath(); bctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); bctx.fill();
+        });
+        bursts = bursts.filter(p => p.a > 0.03);
+        bursts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.028; p.vx *= 0.984; p.a -= 0.014;
+          bctx.globalAlpha = Math.max(0, p.a);
+          bctx.fillStyle = p.col;
+          bctx.beginPath(); bctx.arc(p.x, p.y, p.sz, 0, Math.PI * 2); bctx.fill();
+        });
+        bctx.globalAlpha = 1;
+      }
+      function drawBg() { drawBgFrame(); if (!prefersReduced) requestAnimationFrame(drawBg); }
+      resizeBg(); window.addEventListener('resize', () => { resizeBg(); if (prefersReduced) drawBgFrame(); }); drawBg();
+
+      // ==============================
+      // FIXED SIGNATURE 9:16 STORY WISH CARD (1080 × 1920)
+      // ==============================
+      const CARD_CONFIG = {
+        clubShort: 'KCASN SCIENCE CLUB',
+        schoolFull: 'Karotoya Collectorate Adarsha Siksha Niketan',
+        dateText: '01 · 01 · 2027',
+        roleFixed: 'বিজ্ঞানপ্রেমী · KCASN পরিবার',
+        wishFixed: 'নতুন বছরে কৌতূহল থেকে জন্ম নিক নতুন আবিষ্কার—২০২৭ হোক জ্ঞান, সাহস, যুক্তি ও সাফল্যের বছর।',
+        motto: 'কৌতূহল থেকে আবিষ্কার',
+        handle: '@kcasnsc'
+      };
+
+      const storyCanvas = document.getElementById('story-canvas');
+      const sctx = storyCanvas.getContext('2d');
+      const feedbackEl = document.getElementById('card-feedback');
+
+      function roundedRectPath(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function drawDiamond(ctx, cx, cy, size, fill) {
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - size);
+        ctx.lineTo(cx + size, cy);
+        ctx.lineTo(cx, cy + size);
+        ctx.lineTo(cx - size, cy);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawStarFlare(ctx, cx, cy, r, color) {
+        ctx.save();
+        const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 2.4);
+        glow.addColorStop(0, color);
+        glow.addColorStop(1, 'transparent');
+        ctx.fillStyle = glow;
+        ctx.beginPath(); ctx.arc(cx, cy, r * 2.4, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - r * 1.45);
+        ctx.quadraticCurveTo(cx + r * 0.12, cy - r * 0.12, cx + r * 1.45, cy);
+        ctx.quadraticCurveTo(cx + r * 0.12, cy + r * 0.12, cx, cy + r * 1.45);
+        ctx.quadraticCurveTo(cx - r * 0.12, cy + r * 0.12, cx - r * 1.45, cy);
+        ctx.quadraticCurveTo(cx - r * 0.12, cy - r * 0.12, cx, cy - r * 1.45);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function wrapLines(ctx, text, maxWidth) {
+        const words = text.split(/\s+/).filter(Boolean);
+        const lines = [];
+        let line = '';
+        for (const w of words) {
+          const test = line ? line + ' ' + w : w;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = w;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function drawInstagramIcon(ctx, cx, cy, size, color) {
+        const half = size / 2;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 3.2;
+        roundedRectPath(ctx, cx - half, cy - half, size, size, size * 0.28);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, cy, size * 0.24, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(cx + size * 0.27, cy - size * 0.27, size * 0.065, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawStoryCard(displayName) {
+        const W = 1080, H = 1920;
+        const safeName = (displayName || '').trim();
+        sctx.clearRect(0, 0, W, H);
+
+        // 1. Deep Cosmic Observatory Background
+        const bg = sctx.createLinearGradient(0, 0, W * 0.22, H);
+        bg.addColorStop(0, '#02050c');
+        bg.addColorStop(0.28, '#051225');
+        bg.addColorStop(0.56, '#0a1c38');
+        bg.addColorStop(0.84, '#061224');
+        bg.addColorStop(1, '#02050c');
+        sctx.fillStyle = bg;
+        sctx.fillRect(0, 0, W, H);
+
+        // 2. Layered Atmospheric Nebulae
+        const neb1 = sctx.createRadialGradient(W * 0.5, 495, 40, W * 0.5, 495, 580);
+        neb1.addColorStop(0, 'rgba(34, 211, 238, 0.3)');
+        neb1.addColorStop(0.45, 'rgba(14, 116, 144, 0.12)');
+        neb1.addColorStop(1, 'transparent');
+        sctx.fillStyle = neb1;
+        sctx.fillRect(0, 0, W, H);
+
+        const neb2 = sctx.createRadialGradient(W * 0.5, 1160, 30, W * 0.5, 1160, 560);
+        neb2.addColorStop(0, 'rgba(251, 191, 36, 0.2)');
+        neb2.addColorStop(0.5, 'rgba(217, 119, 6, 0.06)');
+        neb2.addColorStop(1, 'transparent');
+        sctx.fillStyle = neb2;
+        sctx.fillRect(0, 0, W, H);
+
+        const neb3 = sctx.createRadialGradient(W * 0.14, 300, 20, W * 0.14, 300, 390);
+        neb3.addColorStop(0, 'rgba(56, 189, 248, 0.13)');
+        neb3.addColorStop(1, 'transparent');
+        sctx.fillStyle = neb3;
+        sctx.fillRect(0, 0, W, H);
+
+        // 3. Subtle Astrolabe Coordinate Grid
+        sctx.strokeStyle = 'rgba(148, 163, 184, 0.032)';
+        sctx.lineWidth = 1;
+        for (let x = 0; x <= W; x += 60) {
+          sctx.beginPath(); sctx.moveTo(x, 0); sctx.lineTo(x, H); sctx.stroke();
+        }
+        for (let y = 0; y <= H; y += 60) {
+          sctx.beginPath(); sctx.moveTo(0, y); sctx.lineTo(W, y); sctx.stroke();
+        }
+
+        // 4. Precision Starfield + Curated Constellations
+        for (let i = 0; i < 130; i++) {
+          const sx = ((i * 223 + 91) % (W - 70)) + 35;
+          const sy = ((i * 389 + 147) % (H - 90)) + 45;
+          const sr = (i % 5 === 0) ? 2.2 : (i % 2 === 0 ? 1.35 : 0.9);
+          const alpha = 0.18 + ((i * 17) % 10) * 0.062;
+          sctx.fillStyle = i % 6 === 0 ? `rgba(253,230,138,${alpha})` : `rgba(224,242,254,${alpha})`;
+          sctx.beginPath(); sctx.arc(sx, sy, sr, 0, Math.PI * 2); sctx.fill();
+        }
+
+        const clusters = [
+          [[135, 315], [212, 262], [278, 328], [234, 416], [322, 446]],
+          [[772, 295], [842, 248], [918, 308], [872, 396], [948, 428]]
+        ];
+        sctx.save();
+        sctx.strokeStyle = 'rgba(125, 211, 252, 0.22)';
+        sctx.lineWidth = 1.4;
+        clusters.forEach(pts => {
+          sctx.beginPath();
+          pts.forEach(([x, y], idx) => idx === 0 ? sctx.moveTo(x, y) : sctx.lineTo(x, y));
+          sctx.stroke();
+          pts.forEach(([x, y], idx) => {
+            sctx.fillStyle = idx % 2 === 0 ? '#bae6fd' : '#fde68a';
+            sctx.beginPath(); sctx.arc(x, y, idx === 1 ? 4.4 : 3, 0, Math.PI * 2); sctx.fill();
+          });
+        });
+        sctx.restore();
+
+        // Subtle curved shooting-star streak in upper sky
+        sctx.save();
+        const cometGrad = sctx.createLinearGradient(790, 685, 965, 595);
+        cometGrad.addColorStop(0, 'rgba(255,255,255,0)');
+        cometGrad.addColorStop(1, 'rgba(186,230,253,0.75)');
+        sctx.strokeStyle = cometGrad;
+        sctx.lineWidth = 2.4;
+        sctx.beginPath(); sctx.moveTo(790, 685); sctx.lineTo(965, 595); sctx.stroke();
+        sctx.restore();
+
+        drawStarFlare(sctx, 185, 620, 12, 'rgba(56,189,248,0.48)');
+        drawStarFlare(sctx, 965, 595, 13, 'rgba(254,240,138,0.52)');
+        drawStarFlare(sctx, 165, 1605, 10, 'rgba(251,191,36,0.38)');
+        drawStarFlare(sctx, 915, 1580, 11, 'rgba(56,189,248,0.42)');
+
+        // 5. Large Celestial Polar Dial behind Orbital Emblem
+        const ox = W / 2, oy = 495;
+        sctx.save();
+        sctx.translate(ox, oy);
+
+        sctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+        sctx.lineWidth = 1.5;
+        sctx.beginPath(); sctx.arc(0, 0, 294, 0, Math.PI * 2); sctx.stroke();
+
+        sctx.setLineDash([6, 10]);
+        sctx.strokeStyle = 'rgba(251, 191, 36, 0.2)';
+        sctx.beginPath(); sctx.arc(0, 0, 244, 0, Math.PI * 2); sctx.stroke();
+        sctx.setLineDash([]);
+
+        // Crosshairs
+        sctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+        sctx.lineWidth = 1;
+        sctx.beginPath(); sctx.moveTo(-320, 0); sctx.lineTo(320, 0); sctx.stroke();
+        sctx.beginPath(); sctx.moveTo(0, -320); sctx.lineTo(0, 320); sctx.stroke();
+
+        for (let deg = 0; deg < 360; deg += 10) {
+          const rad = (deg * Math.PI) / 180;
+          const isMajor = deg % 30 === 0;
+          const r1 = 294;
+          const r2 = isMajor ? 314 : 303;
+          sctx.strokeStyle = isMajor ? 'rgba(251, 191, 36, 0.5)' : 'rgba(148, 163, 184, 0.24)';
+          sctx.lineWidth = isMajor ? 2.4 : 1.2;
+          sctx.beginPath();
+          sctx.moveTo(Math.cos(rad) * r1, Math.sin(rad) * r1);
+          sctx.lineTo(Math.cos(rad) * r2, Math.sin(rad) * r2);
+          sctx.stroke();
+        }
+        sctx.restore();
+
+        // 6. Double Hairline Frame & Gold-Cyan Corner Brackets
+        const outerGrad = sctx.createLinearGradient(0, 74, W, H - 74);
+        outerGrad.addColorStop(0, 'rgba(34, 211, 238, 0.6)');
+        outerGrad.addColorStop(0.5, 'rgba(251, 191, 36, 0.52)');
+        outerGrad.addColorStop(1, 'rgba(34, 211, 238, 0.6)');
+
+        sctx.strokeStyle = outerGrad;
+        sctx.lineWidth = 2.6;
+        sctx.strokeRect(58, 76, W - 116, H - 152);
+
+        sctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+        sctx.lineWidth = 1.2;
+        sctx.strokeRect(72, 90, W - 144, H - 180);
+
+        const corners = [
+          [58, 76, 1, 1, '#22d3ee'],
+          [W - 58, 76, -1, 1, '#fbbf24'],
+          [58, H - 76, 1, -1, '#fbbf24'],
+          [W - 58, H - 76, -1, -1, '#22d3ee']
+        ];
+        sctx.lineWidth = 6.5;
+        corners.forEach(([cx, cy, dx, dy, col]) => {
+          sctx.strokeStyle = col;
+          sctx.beginPath();
+          sctx.moveTo(cx, cy + dy * 48);
+          sctx.lineTo(cx, cy);
+          sctx.lineTo(cx + dx * 48, cy);
+          sctx.stroke();
+        });
+
+        drawDiamond(sctx, W / 2, 76, 8.5, '#fbbf24');
+        drawDiamond(sctx, W / 2, H - 76, 8.5, '#22d3ee');
+
+        // 7. Top Institution Header (Fixed)
+        sctx.textAlign = 'center';
+        sctx.fillStyle = '#38bdf8';
+        sctx.font = '700 32px "JetBrains Mono", "Hind Siliguri", sans-serif';
+        sctx.fillText(CARD_CONFIG.clubShort, W / 2, 152);
+
+        sctx.fillStyle = '#cbd5e1';
+        sctx.font = '500 22px "Hind Siliguri", sans-serif';
+        sctx.fillText(CARD_CONFIG.schoolFull, W / 2, 192);
+
+        sctx.strokeStyle = 'rgba(251, 191, 36, 0.38)';
+        sctx.lineWidth = 1.5;
+        sctx.beginPath(); sctx.moveTo(310, 229); sctx.lineTo(420, 229); sctx.stroke();
+        sctx.beginPath(); sctx.moveTo(660, 229); sctx.lineTo(770, 229); sctx.stroke();
+        drawDiamond(sctx, 434, 229, 4.5, '#fbbf24');
+        drawDiamond(sctx, 646, 229, 4.5, '#fbbf24');
+        sctx.fillStyle = '#fde68a';
+        sctx.font = '600 22px "JetBrains Mono", monospace';
+        sctx.fillText(CARD_CONFIG.dateText, W / 2, 237);
+
+        // 8. Hero Orbital Gyroscope Atom Emblem
+        sctx.save();
+        sctx.translate(ox, oy);
+
+        sctx.strokeStyle = 'rgba(34, 211, 238, 0.28)';
+        sctx.lineWidth = 2;
+        sctx.beginPath(); sctx.arc(0, 0, 178, 0, Math.PI * 2); sctx.stroke();
+
+        const orbits = [
+          { rot: -0.22, rx: 198, ry: 68, col: '#22d3ee', satA: 0.22, satCol: '#a5f3fc' },
+          { rot: Math.PI / 3 - 0.14, rx: 188, ry: 64, col: '#fbbf24', satA: 2.55, satCol: '#fef08a' },
+          { rot: -Math.PI / 3 + 0.14, rx: 188, ry: 64, col: 'rgba(226, 232, 240, 0.78)', satA: -0.78, satCol: '#ffffff' }
+        ];
+        orbits.forEach(orb => {
+          sctx.save();
+          sctx.rotate(orb.rot);
+          sctx.shadowColor = orb.col;
+          sctx.shadowBlur = 18;
+          sctx.strokeStyle = orb.col;
+          sctx.lineWidth = 3.8;
+          sctx.beginPath();
+          sctx.ellipse(0, 0, orb.rx, orb.ry, 0, 0, Math.PI * 2);
+          sctx.stroke();
+
+          const ex = Math.cos(orb.satA) * orb.rx;
+          const ey = Math.sin(orb.satA) * orb.ry;
+          sctx.shadowColor = orb.satCol;
+          sctx.shadowBlur = 24;
+          sctx.fillStyle = orb.satCol;
+          sctx.beginPath(); sctx.arc(ex, ey, 11.5, 0, Math.PI * 2); sctx.fill();
+          sctx.shadowBlur = 0;
+          sctx.fillStyle = '#ffffff';
+          sctx.beginPath(); sctx.arc(ex, ey, 5.2, 0, Math.PI * 2); sctx.fill();
+          sctx.restore();
+        });
+
+        const nGlow = sctx.createRadialGradient(0, 0, 4, 0, 0, 62);
+        nGlow.addColorStop(0, '#ffffff');
+        nGlow.addColorStop(0.28, '#67e8f9');
+        nGlow.addColorStop(0.55, 'rgba(6, 182, 212, 0.45)');
+        nGlow.addColorStop(1, 'transparent');
+        sctx.fillStyle = nGlow;
+        sctx.beginPath(); sctx.arc(0, 0, 62, 0, Math.PI * 2); sctx.fill();
+
+        sctx.fillStyle = '#ffffff';
+        sctx.beginPath(); sctx.arc(0, 0, 15.5, 0, Math.PI * 2); sctx.fill();
+        sctx.restore();
+
+        // 9. Metallic Gradient Headline: হ্যাপি নিউ ইয়ার 2027
+        sctx.fillStyle = '#cbd5e1';
+        sctx.font = '500 34px "Hind Siliguri", sans-serif';
+        sctx.fillText('হ্যাপি নিউ ইয়ার', W / 2, 792);
+
+        const yrGrad = sctx.createLinearGradient(0, 815, 0, 938);
+        yrGrad.addColorStop(0, '#ffffff');
+        yrGrad.addColorStop(0.55, '#bae6fd');
+        yrGrad.addColorStop(1, '#38bdf8');
+        sctx.save();
+        sctx.shadowColor = 'rgba(56, 189, 248, 0.38)';
+        sctx.shadowBlur = 30;
+        sctx.fillStyle = yrGrad;
+        sctx.font = '700 132px "JetBrains Mono", monospace';
+        sctx.fillText('2027', W / 2, 922);
+        sctx.restore();
+
+        sctx.strokeStyle = 'rgba(251, 191, 36, 0.48)';
+        sctx.lineWidth = 2;
+        sctx.beginPath(); sctx.moveTo(150, 964); sctx.lineTo(498, 964); sctx.stroke();
+        sctx.beginPath(); sctx.moveTo(582, 964); sctx.lineTo(930, 964); sctx.stroke();
+        drawDiamond(sctx, W / 2, 964, 7.5, '#fbbf24');
+
+        // 10. Signature Frosted Showcase Panel
+        const px = 104, py = 1006, pw = W - 208, ph = 560;
+        sctx.save();
+        roundedRectPath(sctx, px, py, pw, ph, 32);
+        const panelGrad = sctx.createLinearGradient(px, py, px, py + ph);
+        panelGrad.addColorStop(0, 'rgba(13, 29, 54, 0.84)');
+        panelGrad.addColorStop(1, 'rgba(6, 14, 29, 0.9)');
+        sctx.fillStyle = panelGrad;
+        sctx.fill();
+
+        const pBorder = sctx.createLinearGradient(px, py, px + pw, py + ph);
+        pBorder.addColorStop(0, 'rgba(34, 211, 238, 0.72)');
+        pBorder.addColorStop(0.5, 'rgba(251, 191, 36, 0.65)');
+        pBorder.addColorStop(1, 'rgba(34, 211, 238, 0.6)');
+        sctx.strokeStyle = pBorder;
+        sctx.lineWidth = 2.8;
+        sctx.stroke();
+        sctx.restore();
+
+        // Top specular rim inside panel
+        const rimGrad = sctx.createLinearGradient(px + 60, py, px + pw - 60, py);
+        rimGrad.addColorStop(0, 'transparent');
+        rimGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.5)');
+        rimGrad.addColorStop(1, 'transparent');
+        sctx.strokeStyle = rimGrad;
+        sctx.lineWidth = 2;
+        sctx.beginPath(); sctx.moveTo(px + 60, py + 2); sctx.lineTo(px + pw - 60, py + 2); sctx.stroke();
+
+        // Golden aura halo behind the recipient's name
+        const nameAura = sctx.createRadialGradient(W / 2, 1166, 20, W / 2, 1166, 260);
+        nameAura.addColorStop(0, 'rgba(251, 191, 36, 0.22)');
+        nameAura.addColorStop(1, 'transparent');
+        sctx.fillStyle = nameAura;
+        sctx.fillRect(px + 4, py + 4, pw - 8, 250);
+
+        sctx.fillStyle = '#94a3b8';
+        sctx.font = '500 28px "Hind Siliguri", sans-serif';
+        sctx.fillText('নতুন বছরের আন্তরিক শুভেচ্ছা', W / 2, 1076);
+
+        // Recipient Name (auto-sized with gold foil gradient)
+        let nameFont = 84;
+        sctx.font = `700 ${nameFont}px "Noto Serif Bengali", serif`;
+        while (sctx.measureText(safeName).width > pw - 84 && nameFont > 42) {
+          nameFont -= 4;
+          sctx.font = `700 ${nameFont}px "Noto Serif Bengali", serif`;
+        }
+        const nameGrad = sctx.createLinearGradient(0, 1100, 0, 1206);
+        nameGrad.addColorStop(0, '#fef9c3');
+        nameGrad.addColorStop(0.5, '#fde047');
+        nameGrad.addColorStop(1, '#f59e0b');
+        sctx.save();
+        sctx.shadowColor = 'rgba(251, 191, 36, 0.45)';
+        sctx.shadowBlur = 26;
+        sctx.fillStyle = nameGrad;
+        sctx.fillText(safeName, W / 2, 1184);
+        sctx.restore();
+
+        // Small sparkles flanking the name
+        drawDiamond(sctx, px + 68, 1158, 5, 'rgba(253,224,71,0.58)');
+        drawDiamond(sctx, px + pw - 68, 1158, 5, 'rgba(253,224,71,0.58)');
+
+        // Fixed Role Line
+        sctx.fillStyle = '#67e8f9';
+        sctx.font = '600 28px "Hind Siliguri", sans-serif';
+        sctx.fillText(CARD_CONFIG.roleFixed, W / 2, 1244);
+
+        sctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+        sctx.lineWidth = 1.6;
+        sctx.beginPath(); sctx.moveTo(px + 96, 1290); sctx.lineTo(px + pw - 96, 1290); sctx.stroke();
+
+        sctx.fillStyle = 'rgba(251, 191, 36, 0.48)';
+        sctx.font = '700 64px Georgia, serif';
+        sctx.fillText('“', W / 2, 1356);
+
+        sctx.fillStyle = '#f8fafc';
+        sctx.font = '500 34px "Noto Serif Bengali", serif';
+        const lines = wrapLines(sctx, CARD_CONFIG.wishFixed, pw - 102).slice(0, 3);
+        const lineH = 52;
+        const quoteCenterY = 1448;
+        const firstLineY = quoteCenterY - ((lines.length - 1) * lineH) / 2;
+        lines.forEach((ln, idx) => sctx.fillText(ln, W / 2, firstLineY + idx * lineH));
+
+        // 11. Orbital Sunrise Horizon Arc at Bottom
+        sctx.save();
+        const arcCenterY = 2480;
+        const arcRadius = 855;
+        const arcGlow = sctx.createRadialGradient(W / 2, 1650, 20, W / 2, 1650, 420);
+        arcGlow.addColorStop(0, 'rgba(34, 211, 238, 0.24)');
+        arcGlow.addColorStop(0.55, 'rgba(251, 191, 36, 0.1)');
+        arcGlow.addColorStop(1, 'transparent');
+        sctx.fillStyle = arcGlow;
+        sctx.fillRect(0, 1525, W, 380);
+
+        const horizonStroke = sctx.createLinearGradient(120, 1645, W - 120, 1645);
+        horizonStroke.addColorStop(0, 'transparent');
+        horizonStroke.addColorStop(0.3, 'rgba(56, 189, 248, 0.58)');
+        horizonStroke.addColorStop(0.5, 'rgba(253, 224, 71, 0.96)');
+        horizonStroke.addColorStop(0.7, 'rgba(56, 189, 248, 0.58)');
+        horizonStroke.addColorStop(1, 'transparent');
+        sctx.strokeStyle = horizonStroke;
+        sctx.lineWidth = 3.4;
+        sctx.beginPath();
+        sctx.arc(W / 2, arcCenterY, arcRadius, Math.PI * 1.32, Math.PI * 1.68);
+        sctx.stroke();
+        sctx.restore();
+
+        // 12. Footer Motto + Instagram Handle with Vector Icon
+        sctx.fillStyle = '#e2e8f0';
+        sctx.font = '600 30px "Hind Siliguri", sans-serif';
+        sctx.fillText(CARD_CONFIG.motto, W / 2, 1714);
+
+        sctx.font = '700 34px "JetBrains Mono", monospace';
+        const handleWidth = sctx.measureText(CARD_CONFIG.handle).width;
+        const iconSize = 32;
+        const gap = 14;
+        const totalW = iconSize + gap + handleWidth;
+        const startX = (W - totalW) / 2;
+        drawInstagramIcon(sctx, startX + iconSize / 2, 1768, iconSize, '#67e8f9');
+        sctx.textAlign = 'left';
+        sctx.fillStyle = '#67e8f9';
+        sctx.fillText(CARD_CONFIG.handle, startX + iconSize + gap, 1780);
+        sctx.textAlign = 'center';
+
+        sctx.fillStyle = 'rgba(148, 163, 184, 0.72)';
+        sctx.font = '500 20px "Hind Siliguri", sans-serif';
+        sctx.fillText('ক্লাবের স্টোরিতে শেয়ার করে @kcasnsc ট্যাগ করো', W / 2, 1826);
+      }
+
+      // ==============================
+      // GATE -> CARD REVEAL FLOW
+      // ==============================
+      const entryGate = document.getElementById('entry-gate');
+      const mainExp = document.getElementById('main-experience');
+      const gateForm = document.getElementById('name-gate-form');
+      const gateInput = document.getElementById('gate-name-input');
+      const gateError = document.getElementById('gate-error');
+      const welcomeName = document.getElementById('welcome-name');
+
+      function revealExperience(name) {
+        currentName = name;
+        welcomeName.textContent = name;
+        feedbackEl.textContent = '';
+
+        entryGate.classList.add('gate-out');
+        setTimeout(() => {
+          entryGate.classList.add('is-hidden');
+          entryGate.classList.remove('gate-out');
+          mainExp.classList.remove('is-hidden');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+
+          drawStoryCard(currentName);
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => drawStoryCard(currentName));
+          }
+          requestAnimationFrame(() => {
+            if (!scratchInitialized) {
+              initScratch();
+              scratchInitialized = true;
+            }
+          });
+          spawnBursts(4);
+          chime();
+        }, prefersReduced ? 0 : 320);
+      }
+
+      gateForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = gateInput.value.trim();
+        if (!name) {
+          gateError.textContent = 'আগে তোমার নামটা লিখে নাও!';
+          gateInput.classList.remove('shake-x');
+          void gateInput.offsetWidth;
+          gateInput.classList.add('shake-x');
+          gateInput.focus();
+          return;
+        }
+        gateError.textContent = '';
+        revealExperience(name);
+      });
+
+      gateInput.addEventListener('input', () => {
+        if (gateInput.value.trim()) gateError.textContent = '';
+      });
+
+      document.getElementById('change-name-btn').addEventListener('click', () => {
+        mainExp.classList.add('is-hidden');
+        entryGate.classList.remove('is-hidden');
+        gateInput.value = currentName;
+        gateInput.focus();
+        gateInput.select();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      });
+
+      function buildFilename() {
+        const clean = currentName.replace(/[^\w\u0980-\u09FF-]+/g, '-').replace(/^-+|-+$/g, '');
+        return clean ? `KCASN-2027-${clean}.png` : 'KCASN-2027-Story-Card.png';
+      }
+
+      function triggerDownload() {
+        if (!currentName) return;
+        drawStoryCard(currentName);
+        const url = storyCanvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = buildFilename();
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        spawnBursts(3);
+        chime();
+        feedbackEl.textContent = 'কার্ড সেভ হয়ে গেছে! এখন গ্যালারি থেকে ইনস্টাগ্রাম বা ফেসবুক স্টোরিতে দিয়ে দাও।';
+      }
+
+      document.getElementById('download-btn').addEventListener('click', triggerDownload);
+
+      document.getElementById('share-btn').addEventListener('click', () => {
+        if (!currentName) return;
+        drawStoryCard(currentName);
+        storyCanvas.toBlob(async blob => {
+          if (!blob) { triggerDownload(); return; }
+          const file = new File([blob], buildFilename(), { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                files: [file],
+                title: 'হ্যাপি নিউ ইয়ার ২০২৭ — KCASN Science Club',
+                text: 'KCASN Science Club (@kcasnsc)-এর পক্ষ থেকে ২০২৭-এর শুভেচ্ছা!'
+              });
+              feedbackEl.textContent = 'শেয়ার মেনু খুলে গেছে!';
+              return;
+            } catch {}
+          }
+          triggerDownload();
+        }, 'image/png');
+      });
+
+      // Focus input cleanly on arrival
+      setTimeout(() => { try { gateInput.focus(); } catch {} }, 120);
+
+      // ==============================
+      // 01. Science Pillars
+      // ==============================
+      const pillars = [
+        { code: 'Pillar 01 · Curiosity', title: 'প্রশ্ন করার সাহস', body: 'বড় প্রতিটি আবিষ্কারই শুরু হয় একটা ছোট্ট ‘কেন?’ প্রশ্ন থেকে। ২০২৭-এ কৌতূহলটাকে বাঁচিয়ে রাখো।' },
+        { code: 'Pillar 02 · Experiment', title: 'হাতে-কলমে শেখা', body: 'শুধু মুখস্থ নয়—বানিয়ে দেখো, পরীক্ষা করো, ভুল হলে আবার চেষ্টা করো। আসল বিজ্ঞান ওখানেই।' },
+        { code: 'Pillar 03 · Teamwork', title: 'একসাথে এগিয়ে যাওয়া', body: 'ক্লাবের প্রতিটি মেম্বার ও ফলোয়ার মিলেই আমাদের শক্তি। আইডিয়া ভাগ করে নিলেই তা দ্বিগুণ হয়।' },
+        { code: 'Pillar 04 · Impact', title: 'মানুষের কল্যাণে বিজ্ঞান', body: 'আমাদের প্রতিদিনের ছোট প্রজেক্ট আর চর্চাই একদিন সমাজ ও ভবিষ্যৎকে সুন্দর করে গড়ে তুলবে।' }
+      ];
+      let pIdx = 0;
+      function renderPillars() {
+        const list = document.getElementById('pillar-list');
+        list.innerHTML = '';
+        pillars.forEach((p, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left py-4 px-2 flex gap-3 cursor-pointer transition-colors ' + (i === pIdx ? 'text-cyan-300 font-medium' : 'text-slate-300 hover:text-white');
+          const num = document.createElement('span');
+          num.className = 'font-mono text-xs text-cyan-400/80';
+          num.textContent = '০' + bn(i + 1);
+          const lbl = document.createElement('span');
+          lbl.className = 'text-sm';
+          lbl.textContent = p.title;
+          btn.append(num, lbl);
+          btn.addEventListener('click', () => { pIdx = i; softPing(); renderPillars(); });
+          list.appendChild(btn);
+        });
+        document.getElementById('pillar-code').textContent = pillars[pIdx].code;
+        document.getElementById('pillar-title').textContent = pillars[pIdx].title;
+        document.getElementById('pillar-body').textContent = `“${pillars[pIdx].body}”`;
+      }
+      renderPillars();
+
+      // ==============================
+      // 02. Resolutions Board
+      // ==============================
+      const resItems = [
+        { id: 'r1', num: '০১', title: 'অন্তত একটি নতুন প্রজেক্ট তৈরি', text: '২০২৭-এ নিজের ভাবনা থেকে ছোট হোক বা বড়—একটি বাস্তব বিজ্ঞান প্রজেক্ট শেষ করবো।' },
+        { id: 'r2', num: '০২', title: 'কৌতূহল নিয়ে নতুন কিছু শেখা', text: 'প্রতি সপ্তাহে অন্তত একটি নতুন বৈজ্ঞানিক ধারণা বা প্রযুক্তি সম্পর্কে জানবো।' },
+        { id: 'r3', num: '০৩', title: 'অন্যকে শেখার অনুপ্রেরণা দেওয়া', text: 'নিজে যা শিখছি তা বন্ধু ও ক্লাবের ছোটদের সাথে সহজভাবে শেয়ার করবো।' },
+        { id: 'r4', num: '০৪', title: 'গুজব নয়, তথ্য যাচাই', text: 'যেকোনো খবর বা দাবি মেনে নেওয়ার আগে যুক্তি ও প্রমাণ দিয়ে যাচাই করবো।' },
+        { id: 'r5', num: '০৫', title: 'ভুল থেকে পিছু না হটা', text: 'একবার চেষ্টা করে না হলে হাল ছাড়বো না—ভুল মানেই আরও কাছাকাছি যাওয়া।' },
+        { id: 'r6', num: '০৬', title: 'ক্লাবের ইভেন্টে সক্রিয় থাকা', text: 'নতুন বছরের কর্মশালা, কুইজ, প্রদর্শনী আর আড্ডায় নিয়মিত যুক্ত থাকবো।' }
+      ];
+      let resState = getStore('science_club_resolutions_2027', {});
+      function renderRes() {
+        const count = resItems.filter(r => resState[r.id]).length;
+        document.getElementById('res-count').textContent = `সমর্থন: ${bn(count)} / ${bn(resItems.length)}`;
+        const grid = document.getElementById('res-grid');
+        grid.innerHTML = '';
+        resItems.forEach(r => {
+          const ok = !!resState[r.id];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'text-left rounded-2xl border p-6 transition-colors cursor-pointer ' +
+            (ok ? 'border-cyan-400/50 bg-[#0d1c34]' : 'border-slate-800 bg-[#091224]/85 hover:border-slate-600');
+          const row = document.createElement('div');
+          row.className = 'flex items-start justify-between gap-4';
+          const col = document.createElement('div');
+          col.className = 'space-y-1.5';
+          const numEl = document.createElement('p');
+          numEl.className = 'font-mono text-xs text-cyan-300/80';
+          numEl.textContent = r.num;
+          const h3 = document.createElement('h3');
+          h3.className = 'font-serif text-lg font-semibold text-white';
+          h3.textContent = r.title;
+          const p = document.createElement('p');
+          p.className = 'text-sm text-slate-300 leading-relaxed';
+          p.textContent = r.text;
+          col.append(numEl, h3, p);
+          const tag = document.createElement('span');
+          tag.className = 'shrink-0 text-xs font-medium px-2.5 py-1 rounded border whitespace-nowrap ' +
+            (ok ? 'stamp-pop border-cyan-400 text-cyan-200' : 'border-slate-700 text-slate-400');
+          tag.textContent = ok ? 'সমর্থিত' : 'সমর্থন দাও';
+          row.append(col, tag);
+          btn.appendChild(row);
+          btn.addEventListener('click', () => {
+            resState[r.id] = !resState[r.id];
+            setStore('science_club_resolutions_2027', resState);
+            softPing(); renderRes();
+          });
+          grid.appendChild(btn);
+        });
+      }
+      renderRes();
+
+      // ==============================
+      // 03. Scratch Card (initialized after reveal so width > 0)
+      // ==============================
+      let scratchDone = false, drawing = false, scratchCtx = null;
+      function initScratch() {
+        const wrap = document.getElementById('scratch-wrap');
+        const cv = document.getElementById('scratch-canvas');
+        if (!wrap || !cv) return;
+        const rect = wrap.getBoundingClientRect();
+        const w = Math.max(300, Math.round(rect.width)), h = Math.max(185, Math.round(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cv.width = w * dpr; cv.height = h * dpr;
+        cv.style.opacity = '1'; cv.style.pointerEvents = 'auto';
+        scratchCtx = cv.getContext('2d');
+        scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        scratchCtx.globalCompositeOperation = 'source-over';
+        const g = scratchCtx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#0891b2'); g.addColorStop(0.5, '#38bdf8'); g.addColorStop(1, '#f59e0b');
+        scratchCtx.fillStyle = g; scratchCtx.fillRect(0, 0, w, h);
+        scratchCtx.fillStyle = '#040811';
+        scratchCtx.font = '600 18px "Noto Serif Bengali", serif';
+        scratchCtx.textAlign = 'center';
+        scratchCtx.fillText('এখানে ঘষে গোপন নোটটি খোলো', w / 2, h / 2 - 4);
+        scratchCtx.font = '400 12px "Hind Siliguri", sans-serif';
+        scratchCtx.fillText('২০২৭-এর জন্য একটি ছোট্ট অনুপ্রেরণা', w / 2, h / 2 + 20);
+        scratchDone = false;
+        document.getElementById('scratch-reset-btn').classList.add('is-hidden');
+        document.getElementById('scratch-reveal-btn').classList.remove('is-hidden');
+      }
+      function finishScratch() {
+        scratchDone = true;
+        const cv = document.getElementById('scratch-canvas');
+        cv.style.opacity = '0'; cv.style.pointerEvents = 'none';
+        document.getElementById('scratch-reset-btn').classList.remove('is-hidden');
+        document.getElementById('scratch-reveal-btn').classList.add('is-hidden');
+        chime();
+      }
+      function doScratch(e) {
+        if (!drawing || scratchDone || !scratchCtx) return;
+        const cv = document.getElementById('scratch-canvas');
+        const r = cv.getBoundingClientRect();
+        scratchCtx.globalCompositeOperation = 'destination-out';
+        scratchCtx.beginPath(); scratchCtx.arc(e.clientX - r.left, e.clientY - r.top, 26, 0, Math.PI * 2); scratchCtx.fill();
+        if (Math.random() < 0.25) {
+          const data = scratchCtx.getImageData(0, 0, cv.width, cv.height).data;
+          let cleared = 0, total = 0;
+          for (let i = 3; i < data.length; i += 64) { total++; if (data[i] < 128) cleared++; }
+          if (cleared / total > 0.45) finishScratch();
+        }
+      }
+      const scv = document.getElementById('scratch-canvas');
+      scv.addEventListener('pointerdown', e => { drawing = true; scv.setPointerCapture(e.pointerId); doScratch(e); });
+      scv.addEventListener('pointermove', doScratch);
+      scv.addEventListener('pointerup', () => drawing = false);
+      scv.addEventListener('pointercancel', () => drawing = false);
+      document.getElementById('scratch-reveal-btn').addEventListener('click', finishScratch);
+      document.getElementById('scratch-reset-btn').addEventListener('click', initScratch);
+
+      // ==============================
+      // 04. Quick Copy Captions
+      // ==============================
+      const captions = [
+        'হ্যাপি নিউ ইয়ার ২০২৭! কৌতূহল আর আবিষ্কারে ভরে উঠুক নতুন বছর। @kcasnsc #KCASNScienceClub #HappyNewYear2027',
+        'নতুন কক্ষপথে স্বাগতম ২০২৭! আমার KCASN Science Club উইশ কার্ড বানিয়ে ফেললাম। @kcasnsc #Science2027',
+        'বিজ্ঞান, বন্ধুত্ব ও নতুন স্বপ্নের সাথে শুরু হোক ২০২৭। @kcasnsc #KarotoyaScienceClub #NewYear2027'
+      ];
+      const capGrid = document.getElementById('caption-grid');
+      captions.forEach(txt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rounded-xl border border-slate-700 bg-[#040811] px-4 py-3.5 text-xs sm:text-sm text-slate-200 hover:border-cyan-400/50 hover:text-cyan-100 transition-colors cursor-pointer text-left leading-relaxed';
+        btn.textContent = txt;
+        btn.addEventListener('click', () => {
+          const done = () => { document.getElementById('copy-msg').textContent = 'ক্যাপশন কপি হয়ে গেছে! স্টোরি বা পোস্টে পেস্ট করে দাও।'; softPing(); };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(done);
+          else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch {} document.body.removeChild(ta); done(); }
+        });
+        capGrid.appendChild(btn);
+      });
+    })();
+  </script>
+</body>
+</html>
